@@ -1,0 +1,28 @@
+name: public-release-checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: python -m pip install -e '.[dev]'
+      - name: Privacy scan
+        run: python -B scripts/privacy_check.py .
+      - name: Compile
+        run: python -B -m compileall -q src scripts examples
+      - name: Test
+        env:
+          USE_MOCK_LLM: "true"
+        run: python -B -m pytest -p no:cacheprovider

@@ -1,0 +1,3 @@
+You are preparing label-safe context for visit-level medication recommendation.
+
+The input contains only explicitly extracted pre-treatment note sections. Summarize each supplied section independently. Preserve diagnoses, symptoms, allergies, home or admission medications, relevant history, and negations. Never infer treatment delivered later in the hospitalization. Never add discharge medication, discharge diagnosis, hospital-course, response-to-treatment, or outcome information. Return one JSON object using only these keys when supported: chief complaint, history of present illness, past medical history, family history, allergies, medication history. Values must be concise strings. Omit unsupported keys.

@@ -1,0 +1,87 @@
+{
+  "candidate_store": {
+    "source_a_data": {
+      "diagnosis": {
+        "Cardiogenic shock": [
+          "Dobutamine",
+          "Dopamine"
+        ]
+      },
+      "procedure": {
+        "Venous catheterization, not elsewhere classified": [
+          "Heparin flush"
+        ]
+      }
+    },
+    "source_b_knowledge": {
+      "diagnosis": {
+        "Hypotension, unspecified": [
+          "Norepinephrine"
+        ]
+      },
+      "procedure": {}
+    }
+  },
+  "experiential_store": {
+    "diagnosis": {
+      "Cardiogenic shock": [
+        {
+          "rule_id": "exp-cardiogenic-shock-001",
+          "preference_action": "rank_up",
+          "drug_names": [
+            "Dobutamine"
+          ],
+          "support_count": 14,
+          "contradiction_count": 2,
+          "confidence": 0.7778,
+          "status": "active",
+          "conditions": {
+            "all_of": [
+              {
+                "entity_type": "diagnosis",
+                "name": "Cardiogenic shock"
+              }
+            ],
+            "any_of": [],
+            "none_of": [],
+            "demographics": []
+          },
+          "eligible_count": 18,
+          "rationale": "Observed in cardiogenic shock."
+        }
+      ]
+    },
+    "procedure": {},
+    "drug_pair": {}
+  },
+  "strategic_store": {
+    "diagnosis": {
+      "Cardiogenic shock": [
+        {
+          "strategy_id": "strat-cardiogenic-shock-001",
+          "anchor_diagnosis": "Cardiogenic shock",
+          "reasoning_steps": [
+            "Assess hemodynamic severity",
+            "Review relevant procedures and monitoring context",
+            "Apply safety checks before final ranking"
+          ],
+          "required_checks": [
+            "blood pressure",
+            "renal function",
+            "drug interactions"
+          ],
+          "tool_triggers": [
+            "check_ddi"
+          ],
+          "confidence": 0.82
+        }
+      ]
+    },
+    "procedure": {},
+    "drug_pair": {}
+  },
+  "general_heuristics": [
+    "Keep planner output separate from medication recommendation.",
+    "Prefer structured memory entries over free-form reasoning notes."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "paper-model": {
+      "model": "replace-with-the-paper-backbone",
+      "base_url": "https://your-approved-openai-compatible-endpoint.example/v1",
+      "api_key_env": "EVOMED_LLM_API_KEY",
+      "timeout_seconds": 600,
+      "max_retries": 2,
+      "stream": false,
+      "structured_output_mode": "auto",
+      "reasoning_effort": "medium",
+      "request_start_interval_seconds": 0,
+      "max_concurrent_requests": 20
+    }
+  }
+}

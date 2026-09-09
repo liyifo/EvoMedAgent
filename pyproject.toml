@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evomedagent"
+version = "1.0.0"
+description = "Auditable reasoning and failure-driven memory evolution for medication recommendation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "dill>=0.3.8",
+  "httpx[socks]>=0.27",
+  "numpy>=1.26",
+  "openai>=1.40",
+  "pandas>=2.1",
+  "pydantic>=2.7,<3",
+  "python-dotenv>=1.0",
+  "rich>=13.7",
+  "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+online-tools = ["langchain-community>=0.3", "wikipedia>=1.4", "xmltodict>=0.13"]
+prior = ["torch>=2.2"]
+
+[project.scripts]
+evomed-prepare = "clinical_agent.data.preprocess:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+clinical_agent = ["py.typed", "prompts/**/*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

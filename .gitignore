@@ -1,0 +1,40 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+api_profiles.json
+!api_profiles.example.json
+
+# Restricted or generated clinical data
+data/raw/
+data/mimic-iii/
+data/mimic-iv/
+data/knowledge/
+*.pkl
+*.pickle
+*.parquet
+*.feather
+*.csv.gz
+*.jsonl
+!data/examples/*.jsonl
+
+# Runtime artifacts and model outputs
+outputs/
+checkpoints/
+artifacts/
+*.sqlite
+*.sqlite3
+
+# Python and editors
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
