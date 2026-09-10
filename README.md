@@ -10,6 +10,8 @@
 [![License](https://img.shields.io/badge/License-Apache--2.0-4c1)](LICENSE)
 [![Anonymous](https://img.shields.io/badge/release-anonymous-6f42c1)](#-citation)
 
+[**🌐 Live Anonymous Demo**](https://evomedagent-demo.anonymous-page.workers.dev/)
+
 </div>
 
 > [!IMPORTANT]
